@@ -20,8 +20,10 @@ pub const RunOpts = struct {
 };
 
 pub fn main(init: std.process.Init) !u8 {
-    const allocator = std.heap.smp_allocator;
+    return mainWithAllocator(init, std.heap.smp_allocator);
+}
 
+pub fn mainWithAllocator(init: std.process.Init, allocator: std.mem.Allocator) !u8 {
     var threaded = std.Io.Threaded.init(allocator, .{
         .environ = init.minimal.environ,
     });
